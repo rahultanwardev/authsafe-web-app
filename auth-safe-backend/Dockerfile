@@ -18,7 +18,7 @@ ENV DB_URL=jdbc:postgresql://host.docker.internal:5432/authsafe
 ENV DB_USERNAME=postgres
 ENV DB_PASSWORD=postgres
 ENV JWT_SECRET=change-this-to-a-long-random-secret-key-at-least-32-bytes
-ENV MASTER_PASSWORD=ChangeMeNow!
+ENV MASTER_PASSWORD=1234567890
 
 WORKDIR ${PROJECT_DIR}
 
