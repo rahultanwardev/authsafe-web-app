@@ -14,7 +14,7 @@ ARG PROJECT_NAME=authsafe-backend
 ENV PROJECT_NAME=${PROJECT_NAME}
 ENV PROJECT_DIR=/opt/${PROJECT_NAME}
 ENV SERVER_PORT=8080
-ENV DB_URL=jdbc:postgresql://auth-postgres:5432/authsafe
+ENV DB_URL=jdbc:postgresql://host.docker.internal:5432/authsafe
 ENV DB_USERNAME=postgres
 ENV DB_PASSWORD=postgres
 ENV JWT_SECRET=change-this-to-a-long-random-secret-key-at-least-32-bytes
@@ -30,3 +30,4 @@ CMD ["sh", "-c", "java -jar /opt/${PROJECT_NAME}/build/${PROJECT_NAME}.jar"]
 
 #   docker build -t authsafe-backend .
 #   docker run -d -p 4300:8080 --name auth-backend authsafe-backend
+
