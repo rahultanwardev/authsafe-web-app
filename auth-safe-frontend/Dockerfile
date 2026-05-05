@@ -11,7 +11,7 @@ RUN npm run build --prod
 # Stage 2
 FROM nginx:alpine
 
-ENV API_URL=http://localhost:4300/api
+ENV API_URL=http://localhost:4300/
 
 RUN rm -rf /usr/share/nginx/html/*
 COPY --from=build /app/dist/authsafe/browser /usr/share/nginx/html
