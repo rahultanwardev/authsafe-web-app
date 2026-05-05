@@ -4,14 +4,18 @@ import { isPlatformBrowser } from '@angular/common';
 import { BehaviorSubject, Observable, tap } from 'rxjs';
 import { Router } from '@angular/router';
 import { LoginRequest, LoginResponse } from '../../modules/auth/models/auth.model';
+import { AppConfigService } from '../../core/config/app-config.service';
 
 @Injectable({ providedIn: 'root' })
 export class AuthService {
   private readonly http = inject(HttpClient);
   private readonly router = inject(Router);
   private readonly platformId = inject(PLATFORM_ID);
+  private readonly config = inject(AppConfigService);
 
-  private readonly apiUrl = '/api';
+  private get apiUrl(): string {
+    return this.config.apiUrl;
+  }
 
   private readonly tokenKey = 'authsafe-session-token';
 

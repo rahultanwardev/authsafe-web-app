@@ -7,11 +7,16 @@ import {
   VaultCredential
 } from '../../modules/vault/models/credential.model';
 import { MasterPasswordRequest } from '../../modules/auth/models/auth.model';
+import { AppConfigService } from '../../core/config/app-config.service';
 
 @Injectable({ providedIn: 'root' })
 export class VaultService {
   private readonly http = inject(HttpClient);
-  private readonly apiUrl = '/api';
+  private readonly config = inject(AppConfigService);
+
+  private get apiUrl(): string {
+    return this.config.apiUrl;
+  }
 
   public list(): Observable<VaultCredential[]> {
     return this.http.get<VaultCredential[]>(`${this.apiUrl}/vault/list`).pipe(
