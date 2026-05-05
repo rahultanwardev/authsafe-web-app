@@ -1,0 +1,53 @@
+services:
+  postgres:
+    build:
+      context: ./postgres
+      dockerfile: Dockerfile
+    container_name: auth-postgres
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: authsafe
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d authsafe"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build:
+      context: ./auth-safe-backend
+      dockerfile: Dockerfile
+    container_name: auth-backend
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      - "4300:8080"
+    environment:
+      SERVER_PORT: 8080
+      DB_URL: jdbc:postgresql://postgres:5432/authsafe
+      DB_USERNAME: postgres
+      DB_PASSWORD: postgres
+      JWT_SECRET: change-this-to-a-long-random-secret-key-at-least-32-bytes
+      MASTER_PASSWORD: 1234567890
+
+  frontend:
+    build:
+      context: ./auth-safe-frontend
+      dockerfile: Dockerfile
+      args: {}
+    container_name: auth-frontend
+    depends_on:
+      - backend
+    ports:
+      - "4200:80"
+    environment:
+      API_URL: http://localhost:4300/
+
+volumes:
+  postgres_data:
