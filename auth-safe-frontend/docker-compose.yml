@@ -9,3 +9,6 @@ services:
     environment:
       API_URL: http://localhost:8080/api
     restart: unless-stopped
+
+# docker compose up -d --build
+# docker compose down
